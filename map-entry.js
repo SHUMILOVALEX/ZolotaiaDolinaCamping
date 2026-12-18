@@ -40,10 +40,9 @@ function prepare() {
   reset()
   if (!ready || reduced.matches || paper.contains(document.activeElement)) return
   const w = footer.clientWidth, h = footer.clientHeight
-  const original = document.body.classList.contains('originals')
-  const cover = Math.max(w, h * (original ? 4/3 : 1672/941))
-  const x = original ? 0 : cover * .047
-  const y = cover * (original ? .035 : .039)
+  const cover = Math.max(w, h * 1672/941)
+  const x = cover * .047
+  const y = cover * .039
   const width = paper.offsetWidth * 1.2, height = paper.offsetHeight * 1.2
   scroll.style.width = width + 'px'
   scroll.style.height = height + 'px'
@@ -117,5 +116,5 @@ footer.addEventListener('click', () => { if (entered) reset() })
 reduced.addEventListener('change', () => reduced.matches ? reset() : !entered && prepare())
 portrait.addEventListener('change', () => { ready = false; reset(); loadMap() })
 new ResizeObserver(() => { if (!entered) prepare() }).observe(footer)
-new MutationObserver(() => { if (!entered) prepare() }).observe(document.body,{attributes:true,attributeFilter:['class']})
 loadMap()
+

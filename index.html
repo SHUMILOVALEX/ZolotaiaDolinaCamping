@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Золотая Долина — кемпинг на озере Аргази</title>
 <link rel="preload" href="assets/editorial/23.webp" as="image">
-<link rel="stylesheet" href="style.css?v=6">
-<script defer src="app.js?v=2"></script>
-<script type="module" src="map-entry.js"></script>
+<link rel="stylesheet" href="style.css?v=8">
+<script defer src="app.js?v=8"></script>
+<script type="module" src="map-entry.js?v=8"></script>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -18,7 +18,7 @@
 </defs></svg>
 <header>
 <a href="#home" class="brand"><svg><use href="#logo"/></svg>Золотая<br>Долина</a>
-<nav><a href="#about">О кемпинге</a><a href="#stay">Размещение</a><a href="#gallery">Галерея</a><a href="#contacts">Контакты</a></nav>
+<nav><a href="#stay">Размещение</a><a href="#rest">Отдых</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a><button data-panel="directory">Все разделы</button></nav>
 <a class="book" href="https://homereserve.ru/ZhcS6iAuU4?apartments=370365,352975,352971,352967,354866,352976" target="_blank" rel="noopener">Забронировать <svg><use href="#arrow"/></svg></a>
 <button id="menu" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
 </header>
@@ -38,7 +38,7 @@
 <span id="count" aria-live="polite">01</span><div class="track"></div>03
 <button aria-label="Следующий кадр" data-step="1"><svg><use href="#arrow"/></svg></button></div>
 <a class="down" href="#about">Листайте вниз<svg><use href="#arrow"/></svg></a>
-<button class="photo-mode" aria-pressed="false">ИИ-визуализация · Показать фото</button>
+
 <button id="sound" aria-pressed="false"><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Звук выкл.</button>
 </div>
 </section>
@@ -59,8 +59,21 @@
   }
 </script>
 </div></section>
+<section id="booking" class="sand pad">
+<small>Сезон с мая по октябрь</small>
+<h2>Когда на Аргази?</h2>
+<form id="search" action="https://homereserve.ru/ZhcS6iAuU4" target="_blank" rel="noopener">
+<input type="hidden" name="apartments" value="370365,352975,352971,352967,354866,352976">
+<label>Заезд<input type="date" name="begin_date" required></label>
+<label>Выезд<input type="date" name="end_date" required></label>
+<label>Взрослые<select name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<button class="book">Проверить даты ↗</button>
+</form>
+<div class="dates"><button data-day="1">Будни · 2 ночи</button><button data-day="5">Выходные · 2 ночи</button><a href="#stay">Все варианты ↓</a></div>
+<p>Свободные места и итоговую стоимость покажет HomeReserve. Детей можно добавить там же.</p>
+</section>
 <section id="stay">
-<div class="stay-image"><img src="assets/editorial/11.webp" alt="Интерьер глэмп-палатки"><button class="photo-mode" aria-pressed="false">ИИ-визуализация · Показать фото</button></div>
+<div class="stay-image"><img src="assets/editorial/11.webp" alt="Интерьер глэмп-палатки"></div>
 <article><small>02 &nbsp; / &nbsp; Размещение</small>
 <h2>Ночь у озера</h2>
 <p>Цены за сутки в будни и выходные</p>
@@ -82,11 +95,64 @@
 <button><img src="assets/editorial/23.webp" alt="Вид на озеро"></button>
 <button><img src="assets/editorial/4.webp" alt="Зона отдыха под тентом"></button>
 </div></div></section>
-<section class="story"><img src="assets/editorial/17.webp" alt="Мобильная баня на берегу"><article><small>04 &nbsp; / &nbsp; Услуги</small><h2>Баня у воды</h2>
+<section id="rest" class="story"><img src="assets/editorial/17.webp" alt="Мобильная баня на берегу"><article><small>04 &nbsp; / &nbsp; Услуги</small><h2>Баня у воды</h2>
 <p>Парная «Мобиба» с дровяной печью, полом из ольхи и липовыми скамейками. Час в бане стоит 1 500 ₽.</p>
 <p>В кемпинге есть водопровод, туалеты и зарядка для телефонов. По выходным для детей проводят мастер-классы.</p>
 <a class="link" href="tel:+79000270040">Позвонить в кемпинг ↗</a></article></section>
-<section class="story events"><img src="assets/editorial/5.webp" alt="Встреча на берегу"><article><small>05 &nbsp; / &nbsp; События</small><h2>Собраться<br>вместе</h2><p>На берегу Аргази можно провести камерный ретрит или фестиваль до 1 000 гостей. Расскажите нам о формате и датах, чтобы обсудить расстановку и оборудование площадки.</p><a class="link" href="https://disk.yandex.ru/i/PgCG5Iyl2dCeCA" target="_blank" rel="noopener">Презентация площадки ↗</a></article></section>
+<section id="events" class="story events"><img src="assets/editorial/5.webp" alt="Встреча на берегу"><article><small>05 &nbsp; / &nbsp; События</small><h2>Собраться<br>вместе</h2><p>На берегу Аргази можно провести камерный ретрит или фестиваль до 1 000 гостей. Расскажите нам о формате и датах, чтобы обсудить расстановку и оборудование площадки.</p><a class="link" href="https://disk.yandex.ru/i/PgCG5Iyl2dCeCA" target="_blank" rel="noopener">Презентация площадки ↗</a></article></section>
+<section id="map" class="pad atlas">
+<div><small>06 &nbsp; / &nbsp; Карта территории</small><h2>На берегу</h2>
+<p>Выберите место на схеме. Она знакомит с зонами кемпинга, точное расположение палатки уточните при заезде.</p>
+<div aria-live="polite"><h3 id="zoneTitle">Глэмп-палатки</h3><p id="zoneText">Кровати с готовой постелью, розетки и обеденная зона рядом с палаткой.</p><a id="zoneLink" class="link" href="#stay">Выбрать палатку ↑</a></div></div>
+<div class="drawing">
+<svg viewBox="0 0 600 480" aria-hidden="true">
+<defs>
+<pattern id="water" width="48" height="22" patternUnits="userSpaceOnUse"><path d="M1 11q10-6 21 0t21 0" stroke="#71938c" opacity=".38"/></pattern>
+<g id="pine" stroke="#344e40" stroke-width="2.5" stroke-linejoin="round"><path fill="#bac3a2" d="M0 0l-14 28h7l-14 23h10l-16 25h54L11 51h10L7 28h7Z"/><path d="M0 33v57"/></g>
+<g id="tent" stroke="#644d33" stroke-width="2.3" fill="#edcf9f"><path d="M0 0l62-10 45 52-63 17h-88Z"/><path d="M0 0l44 59M0 0l-15 59h30Z" fill="#a16b41"/></g>
+</defs>
+<rect width="600" height="480" fill="#e1dcc1"/>
+<path id="lake" fill="#9ebfb6" d="M0 330Q70 355 190 326T445 280Q575 249 600 139V480H0Z"/><use href="#lake" fill="url(#water)"/>
+<path d="M0 316Q70 341 190 312T445 266Q568 236 600 95" stroke="#f9f1d8" stroke-width="10"/>
+<path d="M-5 92Q110 70 245 189T514 136" stroke="#9e7a4e" stroke-width="3" stroke-dasharray="6 8"/>
+<use href="#pine" x="30" y="0"/><use href="#pine" x="62" y="12"/><use href="#pine" x="275" y="10"/><use href="#pine" x="310" y="30"/><use href="#pine" x="389" y="36"/><use href="#pine" x="560" y="12"/>
+<use href="#pine" x="37" y="193"/><use href="#pine" x="71" y="211"/><use href="#pine" x="202" y="185"/>
+<use href="#tent" x="148" y="68"/><use href="#tent" transform="translate(282 216) scale(.8)"/>
+<g stroke="#614932" stroke-width="2.4" fill="#c89766"><path d="M455 176v-53h77v53Z"/><path d="M504 109V82h10v32M442 123l51-35 52 35Z"/><path d="M484 176v-35h18v35"/></g>
+<text stroke="none" x="310" y="408" fill="#264941" font-size="29" text-anchor="middle" letter-spacing="5">ОЗЕРО АРГАЗИ</text>
+</svg>
+<button data-zone="0" aria-pressed="true">Глэмпинг</button><button data-zone="1" aria-pressed="false">Своя палатка</button><button data-zone="2" aria-pressed="false">Баня</button><button data-zone="3" aria-pressed="false">Берег</button>
+</div></section>
+<section id="guides" class="sand pad">
+<small>07 &nbsp; / &nbsp; Путеводитель</small><h2>День у воды</h2>
+<div class="trails">
+<details name="guide"><summary><img src="assets/editorial/23.webp" alt="Вид на озеро"><span>Вдвоём</span></summary><p>Остановитесь в «Комфорте» с двуспальной кроватью. Начните утро у воды, а на вечер заранее договоритесь о часе в бане.</p><a class="link" href="#stay">Выбрать размещение</a></details>
+<details name="guide"><summary><img src="assets/editorial/5.webp" alt="Пикник у палатки"><span>С детьми</span></summary><p>Для семьи подойдёт «Люкс» на 2 + 2 места. Возьмите тёплые вещи на вечер и уточните расписание детских мастер-классов на выходные.</p><a class="link" href="https://t.me/gosti74">Уточнить расписание ↗</a></details>
+<details name="guide"><summary><img src="assets/editorial/3.webp" alt="Палатки в тени деревьев"><span>С друзьями</span></summary><p>Если везёте свои палатки, считайте места по их числу. Для общего ужина в «Супер-люксе» есть стол на шестерых, плитка и мангал.</p><a class="link" href="#events">Планируем встречу</a></details>
+</div>
+<div class="notes"><div><h3>Что рядом</h3><p>Пройдитесь вдоль берега Аргази с фотоаппаратом. Для выезда на целый день присмотритесь к скалам у озера Аракуль или к тропам Таганая. Перед выездом проверьте дорогу и правила посещения.</p>
+<a class="link" href="https://yandex.ru/maps/?rtext=55.388135,60.470467~Аракульский%20Шихан" target="_blank" rel="noopener">Аракульский Шихан ↗</a> <a class="link" href="https://taganay.org/" target="_blank" rel="noopener">Таганай ↗</a></div>
+<div id="legend"><h3>Легенда долины</h3><p>По уральскому сказу золото в горах стережёт Великий Полоз. Где пройдёт, там блеснут самородки. Говорят, на Аргази он спрятал их в глубине. А к закату, когда от солнца по озеру тянется золотая дорожка, кажется, что он снова рядом.</p></div></div>
+</section>
+<section id="reviews" class="pad guests"><small>08 &nbsp; / &nbsp; Отзывы гостей</small><h2>После поездки</h2><p>Как спится у воды и что пригодилось в палатке? Почитайте впечатления гостей на Яндекс Картах или расскажите нам о своём отдыхе.</p>
+<a class="book" href="https://yandex.ru/maps/?ll=60.470467%2C55.388135&z=16&text=Золотая%20Долина%20кемпинг%20Аргази" target="_blank" rel="noopener">Найти отзывы на карте ↗</a>
+<a class="link" href="https://vk.me/gosti_174">Поделиться впечатлениями ↗</a></section>
+<section id="faq" class="sand pad questions">
+<div><small>09 &nbsp; / &nbsp; Перед поездкой</small><h2>Частые<br>вопросы</h2><button class="link" data-panel="concierge">Спросить помощника ↗</button></div>
+<div>
+<details><summary>Когда можно заехать и выехать?</summary><p>Время зависит от бронирования. Проверьте подтверждение заезда или согласуйте время с администратором по телефону <a href="tel:+79000270040">+7 900 027 00 40</a>.</p></details>
+<details><summary>Можно ли с питомцем?</summary><p>Да, в кемпинге рады гостям с животными. Предупредите администратора при бронировании.</p></details>
+<details><summary>Что входит в стоимость?</summary><p>Вода, туалеты и зарядка доступны гостям кемпинга. Баня оплачивается отдельно — 1 500 ₽ за час. Комплектацию каждой палатки можно посмотреть в разделе размещения.</p></details>
+<details><summary>Можно приехать на день?</summary><p>Да. Дневное посещение стоит 300 ₽ с человека. Дети до 12 лет проходят бесплатно.</p></details>
+<details><summary>Что взять с собой?</summary><p>Захватите тёплую одежду, фонарик, удобную обувь и средства от насекомых. В глэмп-палатках постель уже готова.</p></details>
+<details id="repeat"><summary>Постоянным гостям</summary><p>Хотите вернуться на прежнее место? Укажите даты прошлой поездки и название палатки. Администратор проверит, свободна ли она, и расскажет о действующих предложениях.</p><a class="link" href="https://t.me/gosti74?text=Здравствуйте!%20Хотим%20вернуться%20в%20Золотую%20Долину.">Уточнить условия ↗</a></details>
+<details id="route"><summary>Как добраться?</summary><p>Едем в Аргаяшский округ Челябинской области, ДП «Золотая долина», Золотой бульвар, 60. Координаты кемпинга — 55.388135, 60.470467.</p><div id="cities"></div><a class="link" href="#contacts">Маршрут от меня ↓</a></details>
+</div></section>
+<section class="pad endcap"><small>10 &nbsp; / &nbsp; Бронирование</small><h2>Встретимся на Аргази</h2><a class="book" href="#booking">Выбрать даты ↑</a>
+<div class="directory"></div>
+<div class="legal"><span>© Золотая Долина · Изображения созданы с помощью ИИ</span><button data-panel="privacy">Конфиденциальность</button><button data-panel="cookies">Настройки cookies</button></div></section>
+<dialog id="privacy"><button class="close" aria-label="Закрыть">×</button><h2>Конфиденциальность</h2><p>Для просмотра сайта не нужны имя и телефон. Даты и число гостей передаются в HomeReserve при проверке мест. Бронирование, карты и переписка открываются во внешних сервисах, где действуют их правила обработки данных. Сайт размещён на GitHub Pages. Вопросы можно задать по телефону +7 900 027 00 40.</p></dialog>
+<dialog id="cookies"><button class="close" aria-label="Закрыть">×</button><h2>Настройки cookies</h2><p>Мы не устанавливаем рекламные или аналитические cookies. По желанию браузер может запомнить даты и число взрослых на этом устройстве. Отключите настройку, чтобы удалить сохранённые значения.</p><label><input id="remember" type="checkbox"> Запоминать параметры поездки</label><p id="storageStatus" role="status"></p></dialog>
 </main>
 <footer id="contacts">
 <div class="parchment">
@@ -99,5 +165,12 @@
 <div class="social"><a href="https://vk.ru/gosti_174">ВКонтакте</a><a href="https://t.me/gosti74">Telegram</a><a href="#home">Наверх <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div>
 </footer>
-<dialog id="viewer"><button class="photo-mode" aria-pressed="false">ИИ-визуализация · Показать фото</button><button class="close" aria-label="Закрыть">×</button><img alt=""><button data-step="-1" aria-label="Предыдущая">←</button><button data-step="1" aria-label="Следующая">→</button></dialog>
+<button id="help" data-panel="concierge" aria-label="Помощник по кемпингу"><svg viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-12 8.5L3 21l1.5-5A9 9 0 1 1 21 11Z"/><path d="M8 10h8m-8 4h5"/></svg></button>
+<dialog id="concierge" aria-label="Помощник по кемпингу"><button class="close" aria-label="Закрыть">×</button><small>Помощник по кемпингу</small><h2>Чем помочь?</h2>
+<div class="topics"><button data-answer="0">Ночлег</button><button data-answer="1">С детьми</button><button data-answer="2">Баня</button><button data-answer="3">Дорога</button></div>
+<p id="answer" aria-live="polite">Выберите тему или напишите администратору в Telegram.</p>
+<a id="next" class="link" href="#booking">Выбрать даты</a><br><a class="link" href="https://t.me/gosti74">Написать в Telegram ↗</a></dialog>
+<dialog id="directory" aria-label="Все разделы"><button class="close" aria-label="Закрыть">×</button><h2>Золотая Долина</h2><div class="directory"></div></dialog>
+<dialog id="viewer"><button class="close" aria-label="Закрыть">×</button><img alt=""><button data-step="-1" aria-label="Предыдущая">←</button><button data-step="1" aria-label="Следующая">→</button></dialog>
 </body></html>
+
