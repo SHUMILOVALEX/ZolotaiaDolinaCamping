@@ -7,6 +7,7 @@
 <link rel="preload" href="assets/editorial/23.webp" as="image">
 <link rel="stylesheet" href="style.css?v=6">
 <script defer src="app.js?v=2"></script>
+<script type="module" src="map-entry.js"></script>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -49,7 +50,14 @@
 <p>С мая по октябрь ставим палатки на берегу озера. Приезжайте со своей или выбирайте глэмп-палатку с готовой постелью. Можно с питомцами.</p>
 <a href="#stay" class="link">Выбрать размещение ↓</a></article>
 <div class="compass" aria-hidden="true"><img src="assets/navigation.png" alt=""></div>
-<script type="module" src="assets/navigation.js?v=6"></script>
+<script type="module">
+  // Retain the static compass and paper on devices without WebGL 2.
+  const probe = document.createElement('canvas').getContext('webgl2')
+  if (probe) {
+    probe.getExtension('WEBGL_lose_context')?.loseContext()
+    import('./assets/navigation.js?v=6')
+  }
+</script>
 </div></section>
 <section id="stay">
 <div class="stay-image"><img src="assets/editorial/11.webp" alt="Интерьер глэмп-палатки"><button class="photo-mode" aria-pressed="false">ИИ-визуализация · Показать фото</button></div>
