@@ -199,27 +199,57 @@ article,#stay article{padding:48px 6vw}
 
 /* The chart keeps its coastline outside the live contact text. */
 #contacts{
-  background:#eac484 url(assets/chart0.webp) center/100% 100% no-repeat;
-  color:#38200e;text-align:center;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;min-height:max(56.25vw,100svh);
-  padding:5vw 0;font:clamp(18px,1.52vw,28px)/1.35 var(--serif)
+  --camp:url(assets/editorial/25.webp);
+  background:linear-gradient(#121a1744,#06191070),var(--camp) center/cover;
+  min-height:100svh;display:grid;place-items:center;padding:7svh 0;
+}
+.originals #contacts{--camp:url(assets/25.webp)}
+.parchment{
+  --chart:url(assets/chart0.webp);
+  position:relative;isolation:isolate;width:min(71vw,125svh,1400px);
+  min-height:min(42vw,75svh,840px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;color:#38200e;padding:4.2em 0;
+  font:clamp(16px,min(1.35vw,2.4svh),26px)/1.28 var(--serif);
+  filter:drop-shadow(0 3px 3px #1c1008a8) drop-shadow(4px 24px 24px #10090088);
+  transform:rotate(-1.25deg)
+}
+.parchment:before,.parchment:after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+}
+.parchment:before{
+  background:linear-gradient(90deg,#37160080,transparent 6%,transparent 94%,#37160080),
+    linear-gradient(175deg,#56280355,transparent 12% 85%,#7135054d),
+    var(--chart) center/100% 100%;
+  clip-path:polygon(1% 1%,7% .3%,17% 1.1%,28% .8%,36% 1.4%,55% .6%,73% 1.1%,89% .4%,99% 1%,98.6% 96%,99% 99%,92% 99.7%,72% 98.8%,55% 99.6%,44% 99%,23% 99.6%,14% 98.9%,1% 99%)
+}
+.parchment:after{
+  --stops:#6e3b18,#b87839 9%,#f4cd87 24%,#ffe4a8 36%,#d79e55 61%,#8d4e1f 83%,#432109 91%,#441b0099 92%,transparent;
+  background:linear-gradient(90deg,var(--stops)) left center/3.3% 100% no-repeat,linear-gradient(270deg,var(--stops)) right center/3.3% 100% no-repeat;
+  border-radius:1.6% 1.6% 1.6% 1.6% / 1% 1% 1% 1%;
+  transform:skewX(-.35deg)
 }
 .chart-label,.coordinates{display:flex;align-items:center;gap:14px;letter-spacing:.13em}
 .chart-label{text-transform:uppercase;font-size:.81em;font-weight:bold}
 .chart-label:before,.chart-label:after{content:'';width:3.3em;height:3px;border-block:1px solid}
-#contacts h2{font-size:7.7vw;line-height:.8;letter-spacing:-.05em;margin:.23em 0}
+#contacts h2{font-size:4.5em;line-height:.8;letter-spacing:-.05em;margin:.23em 0}
 .coordinates{color:#7d301d;font-size:.78em;font-weight:bold;letter-spacing:.08em}
 .phone{font-size:1.55em;font-weight:bold;margin-top:.85em}
-#contacts p{margin:.5em 0 1.3em;max-width:45vw;font-weight:bold}
+#contacts p{margin:.5em 0 1.3em;max-width:46%;font-weight:bold}
 #contacts .book{color:#feedc8;background:#772d1b;border:3px double #f1ca8f;outline:1px solid #772d1b;border-radius:4px;padding:.65em 1.6em}
 #contacts .book:hover{background:#502013}
 .social{display:flex;gap:1.6em;margin-top:1.6em;font-size:.9em;font-weight:bold}
 .social a,.phone{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
 .social a:hover,.phone:hover{color:#913718}
-@media(max-width:850px),(max-aspect-ratio:1/1){
-  #contacts{background-image:url(assets/chart1.webp);min-height:max(150vw,100svh);padding:clamp(155px,32vw,340px) 0;font-size:clamp(16px,4.7vw,25px)}
-  #contacts h2{font-size:clamp(65px,16vw,120px);margin:.35em 0}
-  #contacts p{max-width:92vw}
-  .social{gap:1.25em}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+  #contacts{padding:9svh 0;background-position:30% center}
+  .parchment{
+    --chart:url(assets/chart1.webp);width:min(87vw,490px);
+    min-height:min(152vw,850px);padding:6.5em 0;
+    font-size:clamp(15px,4.2vw,21px)
+  }
+  #contacts h2{font-size:3.55em;margin:.32em 0}
+  #contacts p{max-width:85%}
+  .social{gap:1.2em}
 }
 .social svg{width:.9em;height:.9em;transform:rotate(-90deg);vertical-align:middle}
