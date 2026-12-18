@@ -205,7 +205,7 @@ article,#stay article{padding:48px 6vw}
 }
 .originals #contacts{--camp:url(assets/25.webp)}
 .parchment{
-  --chart:url(assets/chart0.webp);
+  --chart:url(assets/scroll0.webp);
   position:relative;isolation:isolate;width:min(71vw,125svh,1400px);
   min-height:min(42vw,75svh,840px);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -214,20 +214,9 @@ article,#stay article{padding:48px 6vw}
   filter:drop-shadow(0 3px 3px #1c1008a8) drop-shadow(4px 24px 24px #10090088);
   transform:rotate(-1.25deg)
 }
-.parchment:before,.parchment:after{
-  content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
-}
-.parchment:before{
-  background:linear-gradient(90deg,#37160080,transparent 6%,transparent 94%,#37160080),
-    linear-gradient(175deg,#56280355,transparent 12% 85%,#7135054d),
-    var(--chart) center/100% 100%;
-  clip-path:polygon(1% 1%,7% .3%,17% 1.1%,28% .8%,36% 1.4%,55% .6%,73% 1.1%,89% .4%,99% 1%,98.6% 96%,99% 99%,92% 99.7%,72% 98.8%,55% 99.6%,44% 99%,23% 99.6%,14% 98.9%,1% 99%)
-}
-.parchment:after{
-  --stops:#6e3b18,#b87839 9%,#f4cd87 24%,#ffe4a8 36%,#d79e55 61%,#8d4e1f 83%,#432109 91%,#441b0099 92%,transparent;
-  background:linear-gradient(90deg,var(--stops)) left center/3.3% 100% no-repeat,linear-gradient(270deg,var(--stops)) right center/3.3% 100% no-repeat;
-  border-radius:1.6% 1.6% 1.6% 1.6% / 1% 1% 1% 1%;
-  transform:skewX(-.35deg)
+.parchment:not(.modeled):before{
+  content:'';position:absolute;inset:-10%;pointer-events:none;z-index:-1;
+  background:var(--chart) center/100% 100% no-repeat
 }
 .chart-label,.coordinates{display:flex;align-items:center;gap:14px;letter-spacing:.13em}
 .chart-label{text-transform:uppercase;font-size:.81em;font-weight:bold}
@@ -244,8 +233,8 @@ article,#stay article{padding:48px 6vw}
 @media(max-width:900px),(max-aspect-ratio:1/1){
   #contacts{padding:9svh 0;background-position:30% center}
   .parchment{
-    --chart:url(assets/chart1.webp);width:min(87vw,490px);
-    min-height:min(152vw,850px);padding:6.5em 0;
+    --chart:url(assets/scroll1.webp);width:min(87vw,490px);
+    min-height:min(152vw,850px);padding:7.8em 0;
     font-size:clamp(15px,4.2vw,21px)
   }
   #contacts h2{font-size:3.55em;margin:.32em 0}
@@ -253,3 +242,7 @@ article,#stay article{padding:48px 6vw}
   .social{gap:1.2em}
 }
 .social svg{width:.9em;height:.9em;transform:rotate(-90deg);vertical-align:middle}
+#contacts{overflow:clip}
+.parchment canvas{position:absolute;width:120%;height:120%;inset:-10%;z-index:-1;pointer-events:none}
+
+.parchment.modeled{filter:drop-shadow(3px 8px 4px #180b0166) drop-shadow(10px 32px 22px #100900aa)}

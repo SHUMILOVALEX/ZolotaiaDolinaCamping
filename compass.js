@@ -1,3 +1,4 @@
+import "./parchment.js"
 import * as T from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
