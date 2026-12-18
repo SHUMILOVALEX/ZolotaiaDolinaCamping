@@ -103,8 +103,23 @@ addEventListener('resize',updateScroll)
 updateScroll()
 all('details').forEach(item=>item.addEventListener('toggle',()=>{
   if(item.open){
-    $('.stay-image img').src='assets/'+item.dataset.img+'.webp'
+    $('.stay-image img').src=photoPath()+item.dataset.img+'.webp'
     $('.stay-image img').alt=item.querySelector('summary').firstChild.textContent
   }
   updateScroll()
+}))
+
+function photoPath(){
+  return document.body.classList.contains('originals') ? 'assets/' : 'assets/editorial/'
+}
+const modes = all('.photo-mode')
+modes.forEach(button => button.addEventListener('click', () => {
+  const originals = document.body.classList.toggle('originals')
+  for (const img of all('img[src$=".webp"]:not(footer img)')) {
+    img.src = photoPath() + img.src.split('/').pop()
+  }
+  modes.forEach(toggle => {
+    toggle.setAttribute('aria-pressed', originals)
+    toggle.textContent = originals ? 'Фото кемпинга · Показать ИИ-версию' : 'ИИ-визуализация · Показать фото'
+  })
 }))
