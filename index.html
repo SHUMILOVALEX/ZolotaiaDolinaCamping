@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Золотая Долина — кемпинг на озере Аргази</title>
-<link rel="preload" href="assets/editorial/23.webp" as="image">
-<link rel="stylesheet" href="style.css?v=12">
-<script defer src="app.js?v=12"></script>
-<script type="module" src="assets/navigation.js?v=12"></script>
+<link rel="preload" href="assets/editorial/3.webp" as="image">
+<link rel="stylesheet" href="style.css?v=13">
+<script defer src="app.js?v=13"></script>
+<script defer src="pine.js?v=13"></script>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -20,29 +20,24 @@
 <header>
 <a href="#home" class="brand"><svg><use href="#logo"/></svg>Золотая<br>Долина</a>
 <nav><a href="#stay">Размещение</a><a href="#rest">Отдых</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a><button data-panel="directory">Все разделы</button></nav>
-<a class="book" href="https://homereserve.ru/ZhcS6iAuU4?apartments=370365,352975,352971,352967,354866,352976" target="_blank" rel="noopener">Забронировать <svg><use href="#arrow"/></svg></a>
+<a class="book" href="#booking">Забронировать <svg><use href="#arrow"/></svg></a>
 <button id="menu" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
 </header>
-<main>
-<section id="home">
-<div class="scenes">
-<img src="assets/editorial/23.webp" class="active" alt="Вид на Аргази из палатки">
-<img src="assets/editorial/25.webp" alt="Лагерь на закате">
-<img src="assets/editorial/3.webp" alt="Палатки у воды">
-</div>
-<div class="title">
-<div class="label">Кемпинг на озере Аргази</div>
-<h1>Золотая Долина</h1>
-</div>
+<main id="home">
+<div id="sky">
+<canvas id="pine" aria-hidden="true"></canvas>
+<div id="grove"></div>
+<div id="intro"><small>Кемпинг на озере Аргази</small><h1>Золотая<br>Долина</h1>
+<button id="begin">Листайте вниз <svg><use href="#arrow"/></svg></button></div>
 <div class="controls">
-<div class="slider"><button aria-label="Предыдущий кадр" data-step="-1"><svg><use href="#arrow"/></svg></button>
-<span id="count" aria-live="polite">01</span><div class="track"></div>03
-<button aria-label="Следующий кадр" data-step="1"><svg><use href="#arrow"/></svg></button></div>
-<a class="down" href="#about">Листайте вниз<svg><use href="#arrow"/></svg></a>
-
+<div class="slider"><button aria-label="Назад" id="prev"><svg><use href="#arrow"/></svg></button>
+<span id="count">00</span><div class="track"></div><span id="total"></span>
+<button aria-label="Дальше" id="forward"><svg><use href="#arrow"/></svg></button></div>
 <button id="sound" aria-pressed="false"><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Звук выкл.</button>
 </div>
-</section>
+</div></main>
+<dialog id="sheet" aria-label="Раздел кемпинга"><button class="close" aria-label="Закрыть раздел">×</button></dialog>
+<div id="library">
 <section id="about">
 <div class="journey">
 <div class="landscape"></div>
@@ -50,7 +45,7 @@
 <h2>Курс на<br>Аргази</h2>
 <p>С мая по октябрь ставим палатки на берегу озера. Приезжайте со своей или выбирайте глэмп-палатку с готовой постелью. Можно с питомцами.</p>
 <a href="#stay" class="link">Выбрать размещение <svg aria-hidden="true" class="glyph downward"><use href="#arrow"/></svg></a></article>
-<div class="compass" aria-hidden="true"><img src="assets/navigation.png" alt=""></div>
+
 
 </div></section>
 <section id="booking" class="sand pad">
@@ -136,15 +131,14 @@
 <details id="repeat"><summary>Постоянным гостям</summary><p>Хотите вернуться на прежнее место? Укажите даты прошлой поездки и название палатки. Администратор проверит, свободна ли она, и расскажет о действующих предложениях.</p><a class="link" href="https://t.me/gosti74?text=Здравствуйте!%20Хотим%20вернуться%20в%20Золотую%20Долину.">Уточнить условия <svg aria-hidden="true" class="glyph out"><use href="#diagonal"/></svg></a></details>
 <details id="route"><summary>Как добраться?</summary><p>Едем в Аргаяшский округ Челябинской области, ДП «Золотая долина», Золотой бульвар, 60. Координаты кемпинга — 55.388135, 60.470467.</p><div id="cities"></div><a class="link" href="#contacts">Маршрут от меня <svg aria-hidden="true" class="glyph downward"><use href="#arrow"/></svg></a></details>
 </div></section>
-<section class="pad endcap"><small>10 &nbsp; / &nbsp; Бронирование</small><h2>Встретимся на Аргази</h2><a class="book" href="#booking">Выбрать даты <svg aria-hidden="true" class="glyph upward"><use href="#arrow"/></svg></a>
+<section id="info" class="pad endcap"><small>10 &nbsp; / &nbsp; Бронирование</small><h2>Встретимся на Аргази</h2><a class="book" href="#booking">Выбрать даты <svg aria-hidden="true" class="glyph upward"><use href="#arrow"/></svg></a>
 <div class="directory"></div>
 <div class="legal"><span>© Золотая Долина · Изображения созданы с помощью ИИ</span><button data-panel="privacy">Конфиденциальность</button><button data-panel="cookies">Настройки cookies</button></div></section>
 <dialog id="privacy"><button class="close" aria-label="Закрыть">×</button><h2>Конфиденциальность</h2><p>Для просмотра сайта не нужны имя и телефон. Даты и число гостей передаются в HomeReserve при проверке мест. Бронирование, карты и переписка открываются во внешних сервисах, где действуют их правила обработки данных. Сайт размещён на GitHub Pages. Вопросы можно задать по телефону +7 900 027 00 40.</p></dialog>
 <dialog id="cookies"><button class="close" aria-label="Закрыть">×</button><h2>Настройки cookies</h2><p>Мы не устанавливаем рекламные или аналитические cookies. По желанию браузер может запомнить даты и число взрослых на этом устройстве. Отключите настройку, чтобы удалить сохранённые значения.</p><label><input id="remember" type="checkbox"> Запоминать параметры поездки</label><p id="storageStatus" role="status"></p></dialog>
-</main>
 <footer id="contacts">
-<div class="tabletop" aria-hidden="true"></div>
-<div class="parchment"><div class="ink">
+
+<div class="arrival"><div class="ink">
 <div class="chart-label">Озеро Аргази</div>
 <h2>Золотая<br>Долина</h2>
 <div class="coordinates">55°23′17″ с. ш. &nbsp; ✦ &nbsp; 60°28′14″ в. д.</div>
@@ -153,7 +147,7 @@
 <a class="book" href="https://yandex.ru/maps/?rtext=~55.388135,60.470467" target="_blank" rel="noopener">Построить маршрут <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 <div class="social"><a href="https://vk.ru/gosti_174">ВКонтакте</a><a href="https://t.me/gosti74">Telegram</a><a href="#home">Наверх <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div></div>
-</footer>
+</footer></div>
 <button id="help" data-panel="concierge" aria-label="Помощник по кемпингу"><svg viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-12 8.5L3 21l1.5-5A9 9 0 1 1 21 11Z"/><path d="M8 10h8m-8 4h5"/></svg></button>
 <dialog id="concierge" aria-label="Помощник по кемпингу"><button class="close" aria-label="Закрыть">×</button><small>Помощник по кемпингу</small><h2>Чем помочь?</h2>
 <div class="topics"><button data-answer="0">Ночлег</button><button data-answer="1">С детьми</button><button data-answer="2">Баня</button><button data-answer="3">Дорога</button></div>

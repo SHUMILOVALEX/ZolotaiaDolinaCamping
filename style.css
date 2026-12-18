@@ -389,3 +389,87 @@ header.open nav{max-height:70svh;overflow:auto;gap:20px}
   .parchment{padding-block:5.7em;min-height:min(150vw,800px)}
 }
 @media(max-width:370px){.social{gap:.7em}.ink .coordinates{font-size:.72em}}
+
+/* Continuous route through the pine */
+html{scroll-snap-type:y mandatory;background:#061513}
+body{background:#061513}
+header{position:fixed;z-index:6}
+#home{height:auto;overflow:visible}
+.mark{height:100svh;scroll-snap-align:start}
+.mark:last-child{height:100dvh}
+#sky{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 63% 44%,#214638,#081f1c 55%,#051212)}
+#sky:before{content:'';position:absolute;inset:-8%;background:linear-gradient(#071c1dbb,#09262088 50%,#031611ee 99%),url(assets/editorial/3.webp) center/cover;opacity:.5;transform:translateY(calc(6% - 12% * var(--shift)))}
+#pine{position:absolute;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none}
+#intro{position:absolute;top:51%;left:8vw;transform:translateY(-50%);text-shadow:0 3px 24px #071a15}
+#intro small{color:#f4d899}
+#intro h1{text-transform:none;font-size:min(11vw,20svh);line-height:.82;margin:3.5vh 0 6vh}
+#begin{display:flex;align-items:center;gap:25px;border-bottom:1px solid #e8c479;padding:10px 0}
+#begin svg{transform:rotate(90deg);color:#e8c479}
+#grove{position:absolute;inset:0;pointer-events:none}
+.branch{position:absolute;top:50%;left:50%;width:min(44vw,82svh);height:57svh;overflow:hidden;border:1px solid #fbe3ad88;border-radius:20px;box-shadow:0 25px 85px #0009;background:#152b27;will-change:transform,opacity}
+.branch:not([inert]){pointer-events:auto}
+.branch img,.branch:after{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.branch:after{content:'';background:linear-gradient(#07140f99,transparent 35%,#01130e22 49%,#031610f5)}
+.branch small,.branch div,.branch>svg{position:absolute;left:7%;z-index:1}
+.branch small{top:8%;text-shadow:0 1px 5px #000}
+.branch div{bottom:9%;width:73%}
+.branch h2{font:500 clamp(38px,4.7vw,10svh)/.94 var(--serif);margin:0 0 15px}
+.branch span{font-size:14px;color:#ffe8b5}
+.branch>svg.glyph{left:auto;right:6%;bottom:9%;width:46px;height:46px;border:1px solid #fff9;border-radius:50%;padding:11px}
+.branch:hover>svg{background:#fff5da;color:#16322b}
+#sky .controls{right:11vw;z-index:4}
+#sky button:disabled{opacity:.35}
+#library{display:none}
+dialog#sheet{padding:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;text-align:left;margin:0;overscroll-behavior:contain}
+#sheet>.close{position:fixed;z-index:8;background:#102a22;color:white;border:1px solid #fff6;top:14px;right:14px}
+#sheet>section{height:auto;min-height:100%;padding-top:max(76px,7vw)}
+#sheet #about,#sheet #stay,#sheet .story{padding-top:0}
+#sheet .journey{position:relative;min-height:100svh;height:auto}
+#sheet .journey article{transform:none;padding-top:90px}
+#sheet .album{position:relative;display:block;height:auto;padding:0 5vw}
+#sheet .caption{opacity:1}
+#sheet .caption h2{font-size:clamp(44px,6vw,84px)}
+#sheet .photos{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:35px}
+#sheet .photos button:nth-child(n){width:100%;height:33svh;position:relative;inset:auto!important;scale:1;translate:none}
+#sheet #contacts{background:linear-gradient(#031914a6,#031914ed),url(assets/editorial/3.webp) center/cover;text-align:center;padding:80px 0}
+.arrival{font:clamp(17px,2vw,26px) var(--serif);width:100%}
+#sheet #contacts .book{background:#f8e6c6;color:#10271f;border:none;outline:none;border-radius:30px}
+#sheet .coordinates{color:#f2d394}
+#sheet .ink p{max-width:90%}
+@media(max-width:900px){
+ #sheet .photos{grid-template-columns:repeat(2,1fr)}
+ #sheet .photos button:nth-child(n){height:28svh}
+ #sky .controls{right:19vw}
+}
+@media(max-width:739px) and (orientation:portrait){
+ #intro{left:0;top:67%;width:100%;text-align:center;background:radial-gradient(ellipse closest-side,#041812ef 35%,transparent 100%);padding:10vh 0}
+ #intro h1{font-size:min(19vw,12svh);margin:18px 0 24px}
+ #intro small{font-size:9px}
+ #begin{margin:auto;font-size:13px;gap:12px}
+ .branch{width:77vw;height:min(54svh,118vw);border-radius:14px}
+ .branch small{font-size:9px}
+ .branch span{font-size:12px}
+ .branch h2{font-size:min(10vw,6.1svh)}
+ .branch>svg.glyph{width:37px;height:37px;padding:8px}
+ #sky .slider{gap:7px}
+ #sky .track{width:23px}
+ #sky .controls{bottom:18px}
+ #sky .slider button{width:34px;height:34px}
+ #sky .slider{font-size:11px}
+ #sheet .arrival h2{font-size:15vw}
+}
+@media(max-height:520px){
+ header{top:5px}
+ #sky .controls{bottom:5px}
+ .branch{width:51vw;height:59svh}
+ .branch h2{font-size:8svh;margin-bottom:5px}
+ .branch small,.branch span{font-size:10px}
+ #intro h1{font-size:15svh}
+}
+#sky:after{content:'';position:absolute;inset:0;background:linear-gradient(#04120f9c,transparent 16%,transparent 80%,#03110edb);pointer-events:none}
+#intro,#grove{z-index:1}
+#sheet p:not(.map-note){margin-inline:0}
+#sheet .ink p{margin-inline:auto}
+#sheet #about h2{font-size:clamp(54px,7vw,114px)}
+#sheet #contacts .ink{padding-inline:6vw}
+@media(max-width:360px){#sky .controls{right:20vw}#sky .track{width:12px}#sky .slider{gap:5px}header{gap:6px}header .brand{gap:4px;font-size:13px}header .brand svg{width:40px}}

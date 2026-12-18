@@ -1,9 +1,9 @@
 const $ = s => document.querySelector(s)
 const all = s => [...document.querySelectorAll(s)]
-const scenes = all('.scenes img')
+
 const photos = all('.photos img')
 const viewer = $('#viewer')
-let scene = 0, photo = 0
+let photo = 0
 
 function showPhoto(index) {
   photo = (index + photos.length) % photos.length
@@ -13,10 +13,7 @@ function showPhoto(index) {
 }
 function step(n) {
   if (viewer.open) return showPhoto(photo+n)
-  scene = (scene+n+scenes.length)%scenes.length
-  scenes.forEach((img,i) => img.classList.toggle('active',i===scene))
-  $('#count').textContent = '0'+(scene+1)
-  $('.track').style.setProperty('--progress', (scene+1)*100/scenes.length+'%')
+  move(n)
 }
 all('[data-step]').forEach(btn=>btn.onclick=()=>step(Number(btn.dataset.step)))
 all('.photos button').forEach((btn,i)=>btn.onclick=()=>showPhoto(i))
@@ -31,29 +28,10 @@ function menu(open) {
 document.addEventListener('click',e=>menu(!!e.target.closest('#menu')&&!$('header').classList.contains('open')))
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape') menu(false)
-  if(!viewer.open && (scrollY>innerHeight/2 || $('dialog[open]') || e.target.matches('input, select')))return
+  if(!viewer.open && ($('dialog[open]') || e.target.matches('input, select')))return
   if(e.key==='ArrowRight')step(1)
   if(e.key==='ArrowLeft')step(-1)
 })
-let start
-$('#home').ontouchstart=e=>start=e.touches[0]
-$('#home').ontouchend=e=>{
-  const dx=e.changedTouches[0].clientX-start.clientX
-  if(Math.abs(dx)>Math.max(55,Math.abs(e.changedTouches[0].clientY-start.clientY)))step(-Math.sign(dx))
-}
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const observer=new IntersectionObserver(entries=>{
-    for(const entry of entries) if(entry.isIntersecting){
-      entry.target.animate([{opacity:0,translate:'0 40px'},{opacity:1,translate:'0 0'}],{duration:900,easing:'ease-out'})
-      observer.unobserve(entry.target)
-    }
-  },{threshold:.18})
-  all('.story article').forEach(el=>observer.observe(el))
-  const hero=$('.scenes')
-  addEventListener('scroll',()=>{
-    if(scrollY<=innerHeight)hero.style.transform='translateY('+scrollY*.35+'px)'
-  },{passive:true})
-}
 // Filtered noise with overlapping swells, generated locally after user interaction.
 let audio
 function waves(){
@@ -87,26 +65,12 @@ $('#sound').onclick=async function(){
   this.lastChild.textContent=on?'Звук вкл.':'Звук выкл.'
 }
 
-const sections = all('#about,#gallery')
-function updateScroll(){
-  for (const section of sections){
-    const rect=section.getBoundingClientRect()
-    const distance=rect.height-section.firstElementChild.offsetHeight
-    if(distance>0){
-      const phase=Math.min(1,Math.max(0,-rect.top/distance))
-      section.style.setProperty('--phase',phase)
-    }
-  }
-}
-addEventListener('scroll',updateScroll,{passive:true})
-addEventListener('resize',updateScroll)
-updateScroll()
 all('#stay details').forEach(item=>item.addEventListener('toggle',()=>{
   if(item.open){
     $('.stay-image img').src='assets/editorial/'+item.dataset.img+'.webp'
     $('.stay-image img').alt=item.querySelector('summary').firstChild.textContent
   }
-  updateScroll()
+
 }))
 
 // Links in the header menu and the travel directory share the same anchors.
@@ -114,7 +78,7 @@ const destinations = {
   about:'О кемпинге', stay:'Размещение', booking:'Бронирование', gallery:'Галерея',
   rest:'Баня и отдых', events:'Мероприятия', map:'Карта территории', guides:'Путеводитель',
   legend:'Легенда',reviews:'Отзывы гостей',faq:'Частые вопросы',repeat:'Постоянным гостям',
-  route:'Как добраться',contacts:'Контакты'
+  route:'Как добраться',contacts:'Контакты',info:'Информация о сайте'
 }
 function addLink(host, label, href) {
   const link=document.createElement('a')
@@ -124,7 +88,7 @@ function addLink(host, label, href) {
   return link
 }
 for(const host of all('.directory')) {
-  for(const [id,title] of Object.entries(destinations)) addLink(host,title,'#'+id)
+  for(const [id,title] of Object.entries(destinations)) if(id!=='info') addLink(host,title,'#'+id)
 }
 for(const city of ['Челябинска','Екатеринбурга','Уфы']){
   const from={Челябинска:'Челябинск',Екатеринбурга:'Екатеринбург',Уфы:'Уфа'}[city]
@@ -134,14 +98,6 @@ for(const city of ['Челябинска','Екатеринбурга','Уфы']
   link.rel='noopener'
 }
 for(const button of all('[data-panel]')) button.onclick=()=>$('#'+button.dataset.panel).showModal()
-document.addEventListener('click',event=>{
-  const link=event.target.closest('a[href^="#"]')
-  if(!link)return
-  link.closest('dialog')?.close()
-  const dest=document.getElementById(link.hash.slice(1))
-  if(dest?.matches('details'))dest.open=true
-})
-for(const el of all('#faq details')) if(location.hash==='#'+el.id)el.open=true
 const answers=[
   ['В «Комфорте» есть двуспальная кровать, в «Люксе» — места для 2 + 2 гостей. Можно поставить свою палатку.','stay'],
   ['Детям до 12 лет дневной вход бесплатный. На выходных проходят мастер-классы.','guides'],
@@ -155,12 +111,6 @@ for(const button of all('[data-answer]')) button.onclick=()=>{
   $('#next').textContent=destinations[id]
   all('[data-answer]').forEach(el=>el.setAttribute('aria-pressed',el===button))
 }
-const visibility = new Map()
-const helpObserver=new IntersectionObserver(entries=>{
-  entries.forEach(e=>visibility.set(e.target,e.isIntersecting))
-  $('#help').hidden=[...visibility.values()].some(Boolean)
-})
-for(const el of all('#home,#contacts'))helpObserver.observe(el)
 // Map and legend share the same selection, including in the enlarged view.
 const zones=[
   ['Комфорт',42,12,0],['Комфорт с тентом',71,15,1],
