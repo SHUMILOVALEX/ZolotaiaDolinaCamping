@@ -48,7 +48,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
       observer.unobserve(entry.target)
     }
   },{threshold:.18})
-  all('.story article,footer h2').forEach(el=>observer.observe(el))
+  all('.story article').forEach(el=>observer.observe(el))
   const hero=$('.scenes')
   addEventListener('scroll',()=>{
     if(scrollY<=innerHeight)hero.style.transform='translateY('+scrollY*.35+'px)'
@@ -128,7 +128,8 @@ for(const host of all('.directory')) {
 }
 for(const city of ['Челябинска','Екатеринбурга','Уфы']){
   const from={Челябинска:'Челябинск',Екатеринбурга:'Екатеринбург',Уфы:'Уфа'}[city]
-  const link=addLink($('#cities'),'Из '+city+' ↗','https://yandex.ru/maps/?rtext='+from+'~55.388135,60.470467')
+  const link=addLink($('#cities'),'Из '+city,'https://yandex.ru/maps/?rtext='+from+'~55.388135,60.470467')
+  link.insertAdjacentHTML('beforeend',' <svg class="glyph out" aria-hidden="true"><use href="#diagonal"/></svg>')
   link.target='_blank'
   link.rel='noopener'
 }
@@ -151,7 +152,7 @@ for(const button of all('[data-answer]')) button.onclick=()=>{
   const [text,id]=answers[button.dataset.answer]
   $('#answer').textContent=text
   $('#next').href='#'+id
-  $('#next').textContent=destinations[id]+' →'
+  $('#next').textContent=destinations[id]
   all('[data-answer]').forEach(el=>el.setAttribute('aria-pressed',el===button))
 }
 const visibility = new Map()
@@ -160,20 +161,81 @@ const helpObserver=new IntersectionObserver(entries=>{
   $('#help').hidden=[...visibility.values()].some(Boolean)
 })
 for(const el of all('#home,#contacts'))helpObserver.observe(el)
+// Map and legend share the same selection, including in the enlarged view.
 const zones=[
-  ['Глэмп-палатки','Кровати с готовой постелью, розетки и обеденная зона рядом с палаткой.','stay'],
-  ['Своя палатка','Место для одной палатки стоит от 1 500 ₽ за сутки. Вода, туалеты и зарядка входят в стоимость.','stay'],
-  ['Баня у воды','Мобильная парная на дровах. Договоритесь о времени до поездки.','rest'],
-  ['Берег Аргази','Приезжайте на пикник без ночёвки или останьтесь до утра в палатке.','guides']
+  ['Комфорт',42,12,0],['Комфорт с тентом',71,15,1],
+  ['Люкс',41,35,2],['Люкс с тентом',84,31,3],
+  ['Супер-люкс',41,54,4],['Своя палатка',91,12,5],
+  ['Место для костра',63,37,'events','Здесь можно собраться вечером. Перед розжигом уточните у администратора, разрешён ли открытый огонь.'],
+  ['Баня у воды',86,58,'rest','Парная на дровах у берега. Стоимость — 1 500 ₽ за час.'],
+  ['Берег Аргази',58,73,'guides','Приезжайте на один день или оставайтесь с ночёвкой. Дневной вход — 300 ₽, детям до 12 лет бесплатно.']
 ]
-for(const button of all('[data-zone]')) button.onclick=()=>{
-  const [title,text,id]=zones[button.dataset.zone]
-  $('#zoneTitle').textContent=title
-  $('#zoneText').textContent=text
-  $('#zoneLink').href='#'+id
-  $('#zoneLink').textContent=destinations[id]+' →'
-  all('[data-zone]').forEach(el=>el.setAttribute('aria-pressed',el===button))
+const atlas=$('#atlas'), modal=$('#mapModal'), viewport=$('.viewport'), aerial=$('.aerial')
+let selected=0, zoom=1
+function selectZone(i){
+  selected=i
+  const [name,,,dest,info]=zones[i]
+  const stay=typeof dest==='number'?all('#stay details')[dest]:null
+  $('#zoneTitle').textContent=(i+1)+'. '+name
+  $('#zoneText').textContent=stay?stay.querySelector('p').textContent+' '+stay.querySelector('span').textContent+' за сутки.':info
+  $('#zoneLink').href=stay?'#stay':'#'+dest
+  $('#zoneLink').textContent=stay?'К размещению':destinations[dest]
+  $('#zoneLink').onclick=()=>{if(stay)stay.open=true}
+  all('[data-zone]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.zone)===i))
 }
+zones.forEach(([name,x,y],i)=>{
+  for (const host of ['.pins','.places']){
+    const b=document.createElement('button')
+    b.dataset.zone=i
+    b.setAttribute('aria-label',(i+1)+'. '+name)
+    b.innerHTML='<span>'+(i+1)+'</span>'
+    if(host==='.pins'){
+      b.style.left=x+'%'
+      b.style.top=y+'%'
+      b.title=name
+    }else b.append(name)
+    b.onclick=()=>{
+      selectZone(i)
+      if(host==='.places' && zoom>1) centerZone()
+    }
+    $(host).append(b)
+  }
+})
+function centerZone(){
+  const [,x,y]=zones[selected]
+  viewport.scrollLeft=x*aerial.offsetWidth/100-viewport.clientWidth/2
+  viewport.scrollTop=y*aerial.offsetHeight/100-viewport.clientHeight/2
+}
+function scaleMap(value){
+  zoom=Math.max(1,Math.min(3,value))
+  aerial.style.width=zoom*100+'%'
+  $('#smaller').disabled=zoom===1
+  $('#larger').disabled=zoom===3
+  centerZone()
+}
+$('#smaller').onclick=()=>scaleMap(zoom-.5)
+$('#larger').onclick=()=>scaleMap(zoom+.5)
+$('#expandMap').onclick=()=>{
+  $('#mapSlot').style.height=atlas.offsetHeight+'px'
+  modal.append(atlas)
+  modal.showModal()
+  scaleMap(innerWidth<680?1.5:1)
+}
+modal.addEventListener('close',()=>{$('#mapSlot').append(atlas);$('#mapSlot').style.height='';scaleMap(1)})
+let drag
+viewport.onpointerdown=e=>{
+  if(zoom===1||e.pointerType!=='mouse'||e.target.closest('button'))return
+  viewport.setPointerCapture(e.pointerId)
+  drag=[e.clientX+viewport.scrollLeft,e.clientY+viewport.scrollTop]
+}
+viewport.onpointermove=e=>{
+  if(!drag)return
+  viewport.scrollLeft=drag[0]-e.clientX
+  viewport.scrollTop=drag[1]-e.clientY
+}
+viewport.onlostpointercapture=()=>{drag=null}
+selectZone(0)
+scaleMap(1)
 
 // Use civil dates in the campground's time zone, independent of the visitor's location.
 const form=$('#search'), arrival=form.elements.begin_date, departure=form.elements.end_date

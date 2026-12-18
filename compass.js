@@ -1,4 +1,5 @@
-import "./parchment.js"
+import './map-entry.js'
+
 import * as T from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
@@ -6,7 +7,10 @@ const host=document.querySelector('.compass')
 const section=document.querySelector('#about')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const tau=Math.PI*2
-const renderer=new T.WebGLRenderer({antialias:true,alpha:true})
+const canvas=document.createElement("canvas")
+const context=canvas.getContext("webgl2",{antialias:true,alpha:true})
+if(context){
+const renderer=new T.WebGLRenderer({canvas,context,antialias:true,alpha:true})
 const scene=new T.Scene()
 const camera=new T.PerspectiveCamera(33,1,.1,30)
 camera.position.z=5
@@ -155,3 +159,5 @@ section.addEventListener('pointermove',event=>{
   dy=2*event.clientY/innerHeight-1
   request()
 })
+
+}
