@@ -19,7 +19,7 @@ nav a:hover,.link:hover{opacity:.7}
 .book svg{transform:rotate(-45deg);width:20px}
 #menu{display:none}
 #home{height:100svh;min-height:520px;position:relative;overflow:hidden}
-.scenes,.scenes img,.scenes:after,footer:before{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+.scenes,.scenes img,.scenes:after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
 .scenes img{opacity:0;transform:scale(1.06);transition:opacity 1s,transform 1.6s}
 .scenes .active{opacity:1;transform:none}
 .scenes:after{content:'';background:linear-gradient(#07182c80,transparent 30%,#06162535 46%,transparent 68%,#020c17a8)}
@@ -81,7 +81,7 @@ h1{font-size:18vw;line-height:.9}
 #sound{gap:7px;font-size:11px}
 article{padding:50px 7vw;width:100%}
 h2{margin:22px 0}
-#gallery,footer{padding-block:78px}
+#gallery{padding-block:78px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .brand svg{width:53px}
@@ -125,12 +125,6 @@ details .link{margin:0}
 .photos button:nth-child(6){bottom:0;right:0;--x:0vw;--y:-6vh}
 .photos img{width:100%;height:100%;object-fit:cover;transition:transform .65s}
 .photos button:hover img{transform:scale(1.05)}
-footer{position:relative;text-align:center;padding:8vw 5vw;isolation:isolate}
-footer:before{content:'';background:linear-gradient(#09181899,#071311dd),url(assets/editorial/25.webp) center/cover;z-index:-1}
-footer img{border-radius:50%}
-footer p{margin:22px auto 36px}
-.phone{font-size:22px}
-.social{display:flex;justify-content:center;gap:30px;margin-top:65px;font-size:14px}
 @media(min-width:901px) and (max-width:1100px){nav{font-size:12px;gap:15px}.brand{font-size:16px}}
 @media(max-width:900px){#stay article{padding:5vw}summary{font-size:14px;gap:6px}}
 @media(max-width:700px){
@@ -149,7 +143,6 @@ article,#stay article{padding:48px 6vw}
 .photos button:nth-child(4){--y:15vh}
 .caption h2{font-size:9vw;margin:10px 0}
 .caption small{font-size:8px}
-footer{padding:75px 5vw}
 }
 @media(prefers-reduced-motion:reduce),(max-height:560px){
 #about,#gallery{height:auto}
@@ -179,7 +172,6 @@ footer{padding:75px 5vw}
 .controls .photo-mode{right:0;bottom:62px;transform:none}
 .photo-mode:hover,#viewer .photo-mode:hover{background:#10241feb}
 .originals .landscape{background-image:linear-gradient(90deg,#17211ff7,#20332ad9 40%,#13252455),url(assets/3.webp)}
-.originals footer:before{background-image:linear-gradient(#09181899,#071311dd),url(assets/25.webp)}
 .stay-image img{object-position:center}
 .stay-image img[src$="/25.webp"]{object-position:30% center}
 .stay-image img[src$="/3.webp"]{object-position:74% center}
@@ -204,3 +196,30 @@ footer{padding:75px 5vw}
 @media(max-width:700px){.compass{top:2%;right:7%;width:min(72vw,43svh);transform:none}}
 @media(max-height:560px),(prefers-reduced-motion:reduce){.compass{transform:none;top:3%;width:36vw}}
 @media(max-width:700px) and (max-height:700px){.compass{width:32svh;top:0}}
+
+/* The chart keeps its coastline outside the live contact text. */
+#contacts{
+  background:#eac484 url(assets/chart0.webp) center/100% 100% no-repeat;
+  color:#38200e;text-align:center;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;min-height:max(56.25vw,100svh);
+  padding:5vw 0;font:clamp(18px,1.52vw,28px)/1.35 var(--serif)
+}
+.chart-label,.coordinates{display:flex;align-items:center;gap:14px;letter-spacing:.13em}
+.chart-label{text-transform:uppercase;font-size:.81em;font-weight:bold}
+.chart-label:before,.chart-label:after{content:'';width:3.3em;height:3px;border-block:1px solid}
+#contacts h2{font-size:7.7vw;line-height:.8;letter-spacing:-.05em;margin:.23em 0}
+.coordinates{color:#7d301d;font-size:.78em;font-weight:bold;letter-spacing:.08em}
+.phone{font-size:1.55em;font-weight:bold;margin-top:.85em}
+#contacts p{margin:.5em 0 1.3em;max-width:45vw;font-weight:bold}
+#contacts .book{color:#feedc8;background:#772d1b;border:3px double #f1ca8f;outline:1px solid #772d1b;border-radius:4px;padding:.65em 1.6em}
+#contacts .book:hover{background:#502013}
+.social{display:flex;gap:1.6em;margin-top:1.6em;font-size:.9em;font-weight:bold}
+.social a,.phone{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
+.social a:hover,.phone:hover{color:#913718}
+@media(max-width:850px),(max-aspect-ratio:1/1){
+  #contacts{background-image:url(assets/chart1.webp);min-height:max(150vw,100svh);padding:clamp(155px,32vw,340px) 0;font-size:clamp(16px,4.7vw,25px)}
+  #contacts h2{font-size:clamp(65px,16vw,120px);margin:.35em 0}
+  #contacts p{max-width:92vw}
+  .social{gap:1.25em}
+}
+.social svg{width:.9em;height:.9em;transform:rotate(-90deg);vertical-align:middle}
